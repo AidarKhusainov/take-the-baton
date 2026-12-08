@@ -24,7 +24,7 @@ For each dependency, record its kind, the required result or exact revision, and
 
 Do not force the group into a linear chain. Identify independent work and dependent work. If a prerequisite cycle leaves no task able to proceed, identify the cycle and propose a shared prerequisite, a split, or a revised contract. Resolve any material decision with the user before the affected implementation.
 
-Assign one working chat to each independently owned task by default. Reuse an existing eligible chat when possible. Give each mutable branch, PR, and shared artifact one owner. If tasks share a PR, designate one worker to integrate the candidate. Other workers provide findings or patches. The coordinator owns publication under the [group publication rule](#publish-through-the-coordinator).
+Start a new working chat for each independently owned task. Resume its assigned chat when continuing that task. Give each mutable branch, PR, and shared artifact one owner. If tasks share a PR, designate one worker to integrate the candidate. Other workers provide findings or patches. The coordinator owns publication under the [group publication rule](#publish-through-the-coordinator).
 
 Record planned publication targets in the [group record](templates/group.md#publication-targets-and-pr-mapping) as soon as they are known, before the first push. Use the remote repository and destination branch even when there is no tracker key or PR. Attach the PR reference when one exists. For a shared target, link all contributing tasks to the same entry and keep one publication owner. When the target changes, reconcile existing attempts and update its recorded owner and references before publishing.
 

@@ -34,7 +34,7 @@ Setup is complete when project scope, private storage, and the saved profile mee
 
 Identify a route for each action in the profile template. A single tool can cover several actions. Record the actual command or tool, working directory or destination, access status, and fallback. Use `verified`, `unverified`, or `unavailable` for tool access. Use `manual` for a deliberate handoff.
 
-For [task groups](GROUPS.md), inspect host support for persistent working chats, follow-up messages, result reads and waits, launch reconciliation, and workspace isolation for the project's VCS. Record the routes and limitations in the profile without starting chats or creating workspaces during setup. Keep any group records in agreed private storage accessible to the coordinator and authorized workers; verify protection for these paths before use. A group request supplies its own task scope and authorizations.
+For [separate working chats](WORKFLOW.md#run-a-task-in-a-separate-working-chat) and [task groups](GROUPS.md), inspect host support for persistent chats, follow-up messages, result reads and waits, launch reconciliation, and workspace isolation for the project's VCS. Record the routes and limitations in the profile without starting chats or creating workspaces during setup. Keep any group records in agreed private storage accessible to the coordinator and authorized workers; verify protection for these paths before use. A group request supplies its own task scope and authorizations.
 
 Reuse tools that fit the project rules. Where a service is unfamiliar or unavailable, propose a manual handoff or describe the adapter that would be needed. Direct required sign-in to the service's normal interface and keep credentials out of the profile.
 
