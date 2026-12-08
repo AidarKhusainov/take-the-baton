@@ -29,7 +29,7 @@ For each row, fill in the actual tool or command, the destination or working dir
 | Run final local checks | | | |
 | Start or resume the assigned developer session | | | |
 | Start or resume the assigned independent reviewer session | | | |
-| Create working chats for a task group, if authorized | | | |
+| Create or resume a working chat for one task or a group, if authorized | | | |
 | Send assignments, read results, and wait for working chats | | | |
 | Isolate workspaces or serialize mutations for related tasks | | | |
 | Find, create, inspect, or pause the reflection schedule, if authorized | | | |
@@ -63,7 +63,7 @@ Use SUBAGENTS.md from the Take the Baton source URL and revision recorded above;
 - Launch and continuation overrides, including fresh-context constraints:
 - Fallback per unsupported dimension (model or effort), retained supported choices, and any unverified or unmet required constraints:
 
-## Task group coordination
+## Working chats and task group coordination
 
 - Host capabilities and limits for persistent working chats:
 - Project/host lookup and working-chat launch reconciliation route:

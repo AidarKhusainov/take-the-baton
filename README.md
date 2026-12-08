@@ -37,6 +37,12 @@ To take a task through to a pull request:
 Baton: look into PROJ-123, make the fix, and open a pull request.
 ```
 
+To run one task in a [separate working chat](WORKFLOW.md#run-a-task-in-a-separate-working-chat) through local acceptance:
+
+```text
+Baton: open a separate working chat for PROJ-123. Have it choose the smallest useful change, delegate development and independent review, and accept the checked result locally.
+```
+
 To coordinate related tasks through to PRs:
 
 ```text

@@ -10,6 +10,14 @@ For related tasks coordinated from one chat, use [GROUPS.md](GROUPS.md) to estab
 
 Before delegating to a subagent, apply [SUBAGENTS.md](SUBAGENTS.md) to choose an available model and reasoning effort for the assignment. Use balanced priority unless the user or project has selected another policy. This applies to investigation, implementation, checks, and independent review, including subagents started by working chats.
 
+## Run a task in a separate working chat
+
+Use this route when the user asks for a separate working chat to lead implementation of one task. Reuse an existing eligible working chat for the assignment. Save the outcome, scope, profile, workflow revision, and workspace in the [task record](templates/task.md). Use the host route in the profile to launch the chat with that record and any user-specified model and reasoning settings. Record the chat reference and verify the launch and requested settings where the host exposes them. If the launch result is uncertain, reconcile the original attempt. Retry only after verifying that it did not create a chat. If the route is unavailable, keep launch pending and provide the record for manual startup.
+
+The working chat inspects the task and current project state, selects the smallest useful result within the approved scope, and defines observable [acceptance checks](#2-agree-on-behavior). It gives one developer subagent the scope, baseline, and checks for [implementation](#3-implement-and-verify). It assigns one independent reviewer to the [exact diff](#4-hand-off-the-diff-for-review) and keeps both agents through the [review and fix loop](#5-review-and-resolve-findings).
+
+The working chat personally checks that the final diff meets the agreed behavior and that the verification and independent review cover that change. It accepts the local result, returns it to the same agents for further work, or records what blocks acceptance. It reports the outcome and updates the task record with the exact change, evidence, and next action. Follow the [publication requirements](#action-requirements) for any requested publication. For a task in a group, follow the group's [publication rule](GROUPS.md#publish-through-the-coordinator).
+
 ## Assess an idea
 
 When the user asks whether an idea is worth pursuing, start with the described problem and the outcome they want.
@@ -105,13 +113,13 @@ If the host cannot start a reviewer subagent, use an independent reviewer sessio
 
 ## 5. Review and resolve findings
 
-Keep any assigned developer and reviewer for every round on the task, following the [replacement rules](#resume-in-any-session) when an assigned session cannot be resumed. The reviewer records the spec version, comparison base, and exact change reviewed. The reviewer describes each finding with its location, consequence, and evidence. The developer checks the finding against the current change and records one of these dispositions:
+Keep any assigned developer and reviewer for every round on the task, following the [replacement rules](#resume-in-any-session) when an assigned session cannot be resumed. The reviewer records the spec version, comparison base, and exact change reviewed. The reviewer describes each finding with its location, consequence, and evidence. The developer checks each finding against the current change, agreed behavior, and relevant contracts before editing. Use a focused test or reproduction when it can settle the finding. Record the evidence and one of these dispositions.
 
-- **Confirmed.** Fix within scope and record the evidence.
-- **Dismissed.** Record the evidence that resolves the concern.
+- **Confirmed.** Fix within scope and repeat the focused check when applicable. Where a test reproduces the defect, record its result before and after the fix.
+- **Dismissed.** Cite the code, contract, or check that resolves the concern.
 - **Needs a decision.** Before changing the affected work, explain the finding, evidence, and tradeoff and ask the user to decide when it is disputed, expands scope, or requires accepting a material risk.
 
-After a fix or requested cleanup, the developer records the updated diff, reruns the affected checks, and sends the new diff and results back to the assigned reviewer. The reviewer checks the fixes against the original findings and examines any other changes in the new diff. Finish the loop when each finding has a disposition, any required decisions are recorded, and the current diff has been reviewed. If a round leaves the same findings open without new evidence, show the human what remains and ask how to proceed.
+The developer sends the dispositions and evidence to the assigned reviewer. When the diff changes, the developer records the updated diff and reruns the affected checks before handing it back. The reviewer checks the evidence for each disposition, verifies the fixes against the original findings, and examines other changes in the updated diff. Finish the loop when each finding has a disposition, any required decisions are recorded, and the current diff has been reviewed. If a round leaves the same findings open without new evidence, show the human what remains and ask how to proceed.
 
 ### Report the change to the human
 
